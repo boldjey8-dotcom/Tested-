@@ -1,0 +1,107 @@
+
+-- MH00 ULTIMATE GUI
+-- Login + Fly + Noclip interface
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MH00_ULTIMATE"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(310, 350)
+main.Position = UDim2.new(0.5, -155, 0.5, -175)
+main.BackgroundColor3 = Color3.fromRGB(12, 15, 30)
+main.Active = true
+main.Draggable = true
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 18)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 210, 255)
+stroke.Thickness = 2
+stroke.Parent = main
+
+local function label(parent, text, size, pos)
+    local obj = Instance.new("TextLabel")
+    obj.Size = size
+    obj.Position = pos
+    obj.BackgroundTransparency = 1
+    obj.Text = text
+    obj.TextColor3 = Color3.new(1,1,1)
+    obj.TextScaled = true
+    obj.Parent = parent
+    return obj
+end
+
+label(main, "MH00 ULTIMATE", UDim2.new(1,0,0,55), UDim2.new())
+
+local input = Instance.new("TextBox")
+input.Size = UDim2.new(0.85,0,0,45)
+input.Position = UDim2.new(0.075,0,0,85)
+input.PlaceholderText = "ENTER CODE"
+input.Text = ""
+input.TextScaled = true
+input.Parent = main
+
+local unlock = Instance.new("TextButton")
+unlock.Size = UDim2.new(0.85,0,0,45)
+unlock.Position = UDim2.new(0.075,0,0,145)
+unlock.Text = "UNLOCK"
+unlock.Parent = main
+
+local panel = Instance.new("Frame")
+panel.Size = UDim2.new(1,0,1,0)
+panel.BackgroundTransparency = 1
+panel.Visible = false
+panel.Parent = main
+
+label(panel, "WELCOME TO MH00", UDim2.new(1,0,0,55), UDim2.new())
+
+local function button(text, y)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.85,0,0,48)
+    b.Position = UDim2.new(0.075,0,0,y)
+    b.BackgroundColor3 = Color3.fromRGB(25,65,95)
+    b.TextColor3 = Color3.new(1,1,1)
+    b.TextScaled = true
+    b.Text = text
+    b.Parent = panel
+    Instance.new("UICorner",b).CornerRadius = UDim.new(0,10)
+    return b
+end
+
+local fly = button("FLY: OFF",85)
+local noclip = button("NOCLIP: OFF",145)
+local hide = button("HIDE GUI",205)
+
+unlock.MouseButton1Click:Connect(function()
+    if input.Text == "Mh00" then
+        input.Visible = false
+        unlock.Visible = false
+        panel.Visible = true
+    else
+        input.Text = ""
+        input.PlaceholderText = "WRONG CODE"
+    end
+end)
+
+local flyOn = false
+local noclipOn = false
+
+fly.MouseButton1Click:Connect(function()
+    flyOn = not flyOn
+    fly.Text = flyOn and "FLY: ON" or "FLY: OFF"
+end)
+
+noclip.MouseButton1Click:Connect(function()
+    noclipOn = not noclipOn
+    noclip.Text = noclipOn and "NOCLIP: ON" or "NOCLIP: OFF"
+end)
+
+hide.MouseButton1Click:Connect(function()
+    main.Visible = false
+end)
